@@ -279,9 +279,12 @@
             <h2 style="font-size:19px;">▶ ${esc(anim.title)}</h2>
             <span class="anim-time" style="font-size:13.5px;color:var(--accent);font-variant-numeric:tabular-nums;">0s / ${anim.duration}s</span>
           </div>
-          <canvas class="anim-canvas" role="img" aria-label="${esc(anim.poster)}"></canvas>
+          <div class="anim-stage-wrap"></div>
+          <div class="anim-interact-panel" aria-label="互動參數控制區"></div>
+          <div class="anim-formula-box" aria-live="polite"></div>
+          <p class="anim-readout canvas-readout" aria-live="polite"></p>
           <div class="canvas-controls">
-            <button type="button" class="btn btn-primary btn-sm anim-play">暫停</button>
+            <button type="button" class="btn btn-primary btn-sm anim-play" aria-pressed="false">▶ 播放</button>
             <div class="slider-wrap">
               <label for="anim-scrub-${code}">段落時間軸</label>
               <input id="anim-scrub-${code}" class="anim-scrub" type="range" min="0" max="${anim.duration}" step="0.5" value="0">
@@ -291,7 +294,7 @@
           <div class="seg-list">
             ${anim.segments.map((seg, i) => `
               <button type="button" class="seg-btn" data-seg-idx="${i}">
-                <span class="seg-time">${seg.start}s–${seg.end}s・${seg.chapter}</span>
+                <span class="seg-time">步驟 ${['①','②','③','④','⑤','⑥'][i] || (i+1)}・${seg.start}s–${seg.end}s・${seg.chapter}</span>
                 <span class="seg-title">${esc(seg.title)}</span>
                 <span class="seg-desc">${esc(seg.summary)}</span>
               </button>`).join('')}

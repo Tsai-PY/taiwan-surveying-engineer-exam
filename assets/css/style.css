@@ -424,6 +424,64 @@ main#app {
   color: #cbd5e1;
   min-height: 1.7em;
   font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+/* Interactive Step-by-Step SVG Animation Stage & Parameter Panel */
+.anim-stage-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4efe3;
+  border: 1px solid var(--border);
+}
+.anim-stage-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 460;
+}
+.anim-interact-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #111a2b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.anim-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+.anim-ctrl-row .slider-wrap {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.anim-ctrl-row .slider-wrap span {
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--text);
+  font-weight: 650;
+}
+.anim-formula-box {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #0d1422;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  font-size: 15px;
+}
+.anim-formula-box .katex-display {
+  margin: 2px 0;
+  padding: 2px 0;
+}
+.layer-toggle-btn {
+  flex: 1 1 auto;
 }
 
 /* ==========================================================================
