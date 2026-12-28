@@ -457,12 +457,21 @@ main#app {
 .anim-ctrl-row .slider-wrap {
   flex: 1 1 200px;
   min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 6px 10px;
 }
 .anim-ctrl-row .slider-wrap span {
-  white-space: nowrap;
+  white-space: normal;
   font-size: 13.5px;
   color: var(--text);
   font-weight: 650;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.anim-ctrl-row .slider-wrap input[type="range"] {
+  min-width: 0;
+  flex: 1 1 140px;
 }
 .anim-formula-box {
   margin-top: 10px;
