@@ -21,20 +21,20 @@
     目前處於離線模式：已快取的教材、動畫與詳解仍可正常離線閱讀。
   </div>
 
-  <!-- Mobile / iPhone Top Bar -->
+  <!-- Mobile / iPad Portrait Top Bar (≤64px) -->
   <header class="mobile-topbar">
     <a class="brand" href="#/">
-      <img src="./assets/icons/icon-192.png" alt="" width="34" height="34">
-      <span>測量技師自學<small>六科模擬與詳解 PWA</small></span>
+      <img src="./assets/icons/icon-192.png" alt="" width="36" height="36" loading="eager">
+      <span>測量技師自學<small class="mobile-hide">六科模擬與詳解 PWA</small></span>
     </a>
     <button type="button" class="btn btn-sm" id="mobile-progress-btn" aria-label="進度匯出與匯入">進度</button>
   </header>
 
   <div class="app-shell">
-    <!-- Desktop / iPad Sidebar -->
+    <!-- Desktop / iPad Landscape Sidebar -->
     <aside class="sidebar" aria-label="主導覽列">
       <a class="brand" href="#/">
-        <img src="./assets/icons/icon-192.png" alt="" width="34" height="34">
+        <img src="./assets/icons/icon-192.png" alt="" width="36" height="36" loading="eager">
         <span>測量技師自學<small>100–115 年 454 題</small></span>
       </a>
 
@@ -54,7 +54,7 @@
 
       <div class="sidebar-footer">
         <button type="button" class="btn btn-sm" id="sidebar-backup-btn">匯出 / 匯入進度 JSON</button>
-        <div style="font-size:12px;color:var(--text-soft);line-height:1.45;">
+        <div class="sidebar-note">
           進度僅存本機瀏覽器，免登入、無追蹤碼。
         </div>
       </div>
@@ -85,11 +85,11 @@
       </a>
       <a class="tab-link" data-nav="subjects" href="#/subject/PLN">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>六科教材</span>
+        <span>六科</span>
       </a>
       <a class="tab-link" data-nav="questions" href="#/questions">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg>
-        <span>考古題</span>
+        <span>題庫</span>
       </a>
       <a class="tab-link" data-nav="basics" href="#/basics">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
@@ -102,33 +102,42 @@
     </nav>
   </div>
 
-  <!-- Native <dialog> for Progress Export / Import -->
+  <!-- Native <dialog> for Progress Export / Import (max-height:90dvh, scroll body, 48x48 X, sticky 52px footer) -->
   <dialog id="backup-dialog" class="modal-dialog" aria-labelledby="backup-dialog-title">
-    <h2 id="backup-dialog-title">學習進度備份與還原</h2>
-    <p style="color:var(--text-muted);font-size:14.5px;margin-bottom:14px;">
-      所有進度僅存於本機瀏覽器（鍵名 <code>surveyor-progress-v1</code>）。若清除瀏覽器資料會遺失，建議定期匯出 <code>surveyor-progress.json</code>，即可在 iPhone、iPad 與電腦間換裝置還原。
-    </p>
-    <div class="btn-row" style="margin-bottom:16px;">
-      <button type="button" class="btn btn-primary" id="btn-export-json">下載 surveyor-progress.json</button>
-      <label class="btn" style="margin:0;">
-        匯入 JSON 檔
-        <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only">
-      </label>
+    <div class="modal-header">
+      <h2 id="backup-dialog-title">學習進度備份與還原</h2>
+      <button type="button" class="modal-close-btn" data-close-dialog aria-label="關閉彈窗">×</button>
     </div>
-    <p id="backup-status" role="status" aria-live="polite" style="font-size:14px;color:var(--ok);min-height:1.4em;margin-bottom:12px;"></p>
-    <form method="dialog" style="display:flex;justify-content:space-between;gap:10px;">
-      <button type="button" class="btn btn-sm" id="btn-reset-progress" style="color:var(--danger);border-color:rgba(248,113,113,0.4);">重設本機進度</button>
-      <button type="submit" class="btn btn-sm">關閉</button>
-    </form>
+    <div class="modal-body">
+      <p style="color:var(--text-muted);font-size:16px;margin-bottom:16px;">
+        所有進度僅存於本機瀏覽器（鍵名 <code>surveyor-progress-v1</code>）。若清除瀏覽器資料會遺失，建議定期匯出 <code>surveyor-progress.json</code>，即可在手機、iPad 與筆電間還原。
+      </p>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <label class="btn" style="margin:0;width:100%;">
+          選擇並匯入 surveyor-progress.json
+          <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only">
+        </label>
+        <button type="button" class="btn" id="btn-reset-progress" style="width:100%;color:var(--danger);border-color:rgba(248,113,113,0.45);">重設本機進度</button>
+      </div>
+      <p id="backup-status" class="form-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" id="btn-export-json">下載 surveyor-progress.json 備份</button>
+    </div>
   </dialog>
 
   <!-- Native <dialog> for 2-Hour Mock Exam Time-Up Alert -->
   <dialog id="timer-dialog" class="modal-dialog" aria-labelledby="timer-dialog-title">
-    <h2 id="timer-dialog-title">模擬考 2 小時時間到！</h2>
-    <p style="color:var(--text-muted);margin-bottom:16px;">
-      測量技師單科考試時間為 2 小時（120 分鐘）。現在請停筆，展開詳解對照答題架構、公式與配分要點，並標記「已練」或「待複習」。
-    </p>
-    <form method="dialog" style="text-align:right;">
+    <div class="modal-header">
+      <h2 id="timer-dialog-title">模擬考 2 小時時間到！</h2>
+      <button type="button" class="modal-close-btn" data-close-dialog aria-label="關閉彈窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted);font-size:16px;">
+        測量技師單科考試時間為 2 小時（120 分鐘）。現在請停筆，展開詳解對照答題架構、公式與配分要點，並標記「已練」或「待複習」。
+      </p>
+    </div>
+    <form method="dialog" class="modal-footer">
       <button type="submit" class="btn btn-primary">我知道了，開始對答案</button>
     </form>
   </dialog>

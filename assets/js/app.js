@@ -75,7 +75,7 @@
     return `
       <div class="timer-bar" role="region" aria-label="單科模擬考計時器">
         <div>
-          <div style="font-size:13px;color:var(--text-muted);font-weight:700;">單科 2 小時模擬計時（考選部標準每科 120 分鐘）</div>
+          <div style="font-size:14px;color:var(--text-muted);font-weight:700;">單科 2 小時模擬計時（考選部標準每科 120 分鐘）</div>
           <div class="timer-clock" data-timer-clock>${Timer.format(Timer.left)}</div>
         </div>
         <div class="btn-row">
@@ -149,13 +149,13 @@
     root.innerHTML = `
       <section class="hero">
         <div>
-          <span class="badge badge-gold" style="margin-bottom:10px;">免費・純靜態 PWA・六科全申論</span>
+          <span class="badge badge-gold mobile-hide" style="margin-bottom:10px;">免費・純靜態 PWA・六科全申論</span>
           <h1>測量技師<br>模擬考與自學系統</h1>
-          <p class="hero-lead">給在職考生的免費自學站：先看原創圖解動畫建立全貌，再讀命題大綱教材、寫 100–115 年 <strong>${totalQ} 題</strong>申論詳解與 2 小時模擬計時，每次 10～40 分鐘。</p>
+          <p class="hero-lead">六科 33 章原創互動動畫教材＋100–115 年 <strong>${totalQ} 題</strong>申論詳解與 2 小時模擬計時，每次 10～40 分鐘。</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="#/subject/PLN">先從平面測量學開始</a>
             <a class="btn btn-outline-accent" href="#/questions">進入考古題模擬考</a>
-            <a class="btn" href="#six-subjects">跳過動畫看六科</a>
+            <a class="btn mobile-hide" href="#six-subjects">跳過動畫看六科</a>
           </div>
         </div>
         <div class="canvas-frame">
@@ -204,7 +204,7 @@
                   ${statusBadge}
                 </div>
                 <p class="tagline">${esc(s.tagline)}</p>
-                <div style="font-size:13px;color:var(--text-soft);display:flex;justify-content:space-between;">
+                <div style="font-size:14px;color:var(--text-soft);display:flex;justify-content:space-between;">
                   <span>教材進度 ${doneCh}/${s.chapters.length} 章</span><span>${pct}%</span>
                 </div>
                 <div class="progress-bar"><span style="width:${pct}%;background:${s.color}"></span></div>
@@ -223,7 +223,7 @@
           <h2>統計、矩陣與坐標忘光了？</h2>
           <p class="section-sub" style="margin-bottom:14px;">先花 10 分鐘做基礎補強與小測驗，答錯會直接推薦對應章節，避免一開始就卡在推導。</p>
           <ul style="padding-left:1.2em;margin:0 0 16px;">
-            ${DB.basics.map((b) => `<li style="margin:6px 0;"><a href="#/basics?unit=${b.id}">${esc(b.title)}</a> <span style="color:var(--text-soft);font-size:13.5px;">— ${esc(b.target_label)}</span></li>`).join('')}
+            ${DB.basics.map((b) => `<li style="margin:6px 0;"><a href="#/basics?unit=${b.id}">${esc(b.title)}</a> <span style="color:var(--text-soft);font-size:14px;">— ${esc(b.target_label)}</span></li>`).join('')}
           </ul>
           <a class="btn btn-sm" href="#/basics">進入基礎補強與小測驗</a>
         </div>
@@ -267,17 +267,17 @@
     root.innerHTML = `
       <div class="btn-row" style="margin-bottom:10px;">
         <a class="btn btn-sm" href="#/">← 回首頁</a>
-        <span class="badge badge-code">${subj.code}</span>
-        <span class="badge badge-ok">已上線・${chs.length} 章・${subjQs.length} 題詳解</span>
+        <span class="badge badge-code mobile-hide">${subj.code}</span>
+        <span class="badge badge-ok mobile-hide">已上線・${chs.length} 章・${subjQs.length} 題詳解</span>
       </div>
-      <h1>${esc(subj.name)} <span style="font-size:0.55em;color:var(--text-muted);font-weight:500;">${esc(subj.en)}</span></h1>
+      <h1>${esc(subj.name)} <span class="mobile-hide" style="font-size:0.55em;color:var(--text-muted);font-weight:500;">${esc(subj.en)}</span></h1>
       <p class="section-sub">${esc(subj.summary)}</p>
 
       ${anim ? `
         <section class="canvas-frame" id="subj-anim-box" aria-label="${esc(anim.title)}">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <h2 style="font-size:19px;">▶ ${esc(anim.title)}</h2>
-            <span class="anim-time" style="font-size:13.5px;color:var(--accent);font-variant-numeric:tabular-nums;">0s / ${anim.duration}s</span>
+            <span class="anim-time" style="font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums;">0s / ${anim.duration}s</span>
           </div>
           <div class="anim-stage-wrap"></div>
           <div class="anim-interact-panel" aria-label="互動參數控制區"></div>
@@ -322,7 +322,7 @@
                   <span class="badge badge-code">${ch.code}</span>
                   <span class="badge badge-pending">命題大綱：${esc(ch.outline_ref)}</span>
                   <span class="badge ${isRead ? 'badge-ok' : 'badge-pending'}">${isRead ? '✓ 已讀' : '未讀'}</span>
-                  <span style="font-size:13px;color:var(--text-soft);margin-left:auto;">約 ${ch.read_minutes} 分鐘・思考題 ${ch.thinking_questions.length} 題・考古題 ${chQCount} 題</span>
+                  <span style="font-size:14px;color:var(--text-soft);margin-left:auto;">約 ${ch.read_minutes} 分鐘・思考題 ${ch.thinking_questions.length} 題・考古題 ${chQCount} 題</span>
                 </div>
                 <h3><a href="#/chapter/${ch.code}" style="color:var(--text);text-decoration:none;">${esc(ch.title)}</a></h3>
                 <div class="btn-row">
@@ -655,7 +655,7 @@
         ${q.solution_status === 'disputed'
           ? '<span class="badge badge-disputed">⚠️ 爭議草稿（題意或解法存在雙解／待確認）</span>'
           : '<span class="badge badge-ok">雙模型驗證一致</span>'}
-        <span style="font-size:13px;color:var(--text-soft);margin-left:auto;">驗證日期：${esc(q.verified_date)}</span>
+        <span style="font-size:14px;color:var(--text-soft);margin-left:auto;">驗證日期：${esc(q.verified_date)}</span>
       </div>
 
       <h1>${esc(q.title)}</h1>
@@ -665,10 +665,10 @@
       <section class="card" style="margin:16px 0;" aria-label="題目原文">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <h2 style="font-size:18px;color:var(--accent);">題目原文</h2>
-          ${paper ? `<a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;">對照考選部官方原始試卷 PDF ↗</a>` : ''}
+          ${paper ? `<a href="${esc(paper.url)}" target="_blank" rel="noopener noreferrer" style="font-size:14px;">對照考選部官方原始試卷 PDF ↗</a>` : ''}
         </div>
         <div class="prose" id="q-text-box">${md(q.question_text)}</div>
-        <p style="margin-top:12px;font-size:13px;color:var(--text-soft);border-top:1px solid var(--border);padding-top:8px;">
+        <p style="margin-top:12px;font-size:14px;color:var(--text-soft);border-top:1px solid var(--border);padding-top:8px;">
           題目來源：考選部歷屆試題，依政府資料開放授權條款（OGDL）使用（${q.year} 年${esc(subj.name)}第 ${q.no} 題）。
         </p>
       </section>
@@ -876,7 +876,7 @@
             </tbody>
           </table>
         </div>
-        <p style="font-size:13px;color:var(--text-soft);margin-top:8px;">正式應考資格、免試規定與最新命題大綱請以考選部當年度公告為準。</p>
+        <p style="font-size:14px;color:var(--text-soft);margin-top:8px;">正式應考資格、免試規定與最新命題大綱請以考選部當年度公告為準。</p>
       </section>
 
       <section class="section-block">
@@ -894,9 +894,9 @@
         </div>
 
         <div class="card" style="margin:14px 0;display:flex;flex-wrap:wrap;gap:20px;align-items:center;">
-          <div><div style="font-size:13px;color:var(--text-soft);">每週投入</div><strong style="font-size:24px;color:var(--accent);">${hrs} 小時</strong></div>
-          <div><div style="font-size:13px;color:var(--text-soft);">預計完成總週數</div><strong style="font-size:24px;color:var(--info);">約 ${totalWeeks} 週（${(totalWeeks / 4.3).toFixed(1)} 個月）</strong></div>
-          <div><div style="font-size:13px;color:var(--text-soft);">已完成週次</div><strong style="font-size:24px;color:var(--ok);">${prog.planCompletedWeeks.length} / ${weeks.length} 週</strong></div>
+          <div><div style="font-size:14px;color:var(--text-soft);">每週投入</div><strong style="font-size:24px;color:var(--accent);">${hrs} 小時</strong></div>
+          <div><div style="font-size:14px;color:var(--text-soft);">預計完成總週數</div><strong style="font-size:24px;color:var(--info);">約 ${totalWeeks} 週（${(totalWeeks / 4.3).toFixed(1)} 個月）</strong></div>
+          <div><div style="font-size:14px;color:var(--text-soft);">已完成週次</div><strong style="font-size:24px;color:var(--ok);">${prog.planCompletedWeeks.length} / ${weeks.length} 週</strong></div>
         </div>
 
         <div class="table-scroll">
@@ -908,7 +908,7 @@
                 return `
                   <tr>
                     <td><strong>第 ${w.num} 週</strong></td>
-                    <td>${w.items.map((it) => `<div><a href="${it.link}">${esc(it.label)}</a> <span style="color:var(--text-soft);font-size:13px;">(${it.hours}h)</span></div>`).join('')}</td>
+                    <td>${w.items.map((it) => `<div><a href="${it.link}">${esc(it.label)}</a> <span style="color:var(--text-soft);font-size:14px;">(${it.hours}h)</span></div>`).join('')}</td>
                     <td style="font-variant-numeric:tabular-nums;">${w.used} 小時</td>
                     <td><button type="button" class="btn btn-sm ${done ? 'btn-primary' : ''}" data-week-toggle="${w.num}">${done ? '✓ 完成' : '未完成'}</button></td>
                   </tr>`;
@@ -1128,10 +1128,13 @@
       }
     });
 
-    // Light dismiss backdrop click for native <dialog>
+    // Light dismiss backdrop click + 48x48 X button for native <dialog>
     document.querySelectorAll('dialog.modal-dialog').forEach((dlg) => {
       dlg.addEventListener('click', (e) => {
         if (e.target === dlg) dlg.close();
+      });
+      dlg.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => dlg.close());
       });
     });
 

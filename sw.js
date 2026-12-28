@@ -1,4 +1,4 @@
-const CACHE_NAME = 'surveyor-exam-pwa-v5';
+const CACHE_NAME = 'surveyor-exam-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
