@@ -1,0 +1,89 @@
+[
+  {
+    "id": "anim-pln",
+    "subject": "PLN",
+    "title": "平面測量學全貌：從控制點到工程竣工",
+    "duration": 90,
+    "poster": "平面測量學六章全貌靜態示意：控制網規劃、全站儀與水準觀測、等高線地形、地籍界址、曲線放樣與隧道貫通。",
+    "segments": [
+      { "title": "1. 工程規劃與檢校", "start": 0, "end": 15, "chapter": "PLN-01", "summary": "依精度需求選定控制等級與儀器檢校（i 角兩樁法、經緯儀 2c 檢校）。" },
+      { "title": "2. 基本測量方法", "start": 15, "end": 30, "chapter": "PLN-02", "summary": "水準測量、全站儀水平角／天頂距／斜距觀測與導線閉合檢核。" },
+      { "title": "3. 地形與土石方", "start": 30, "end": 45, "chapter": "PLN-03", "summary": "由點雲與特徵點內插等高線、建立 DEM，以方格網或斷面法計算挖填土方。" },
+      { "title": "4. 地籍與特種測量", "start": 45, "end": 60, "chapter": "PLN-04", "summary": "圖根加密、界址鑑定、都市計畫樁位檢測與多音束河海測深。" },
+      { "title": "5. 路工線形與放樣", "start": 60, "end": 75, "chapter": "PLN-05", "summary": "單曲線、克羅梭緩和曲線與拋物線豎曲線之要素計算與偏角放樣。" },
+      { "title": "6. 精密工程與監測", "start": 75, "end": 90, "chapter": "PLN-06", "summary": "隧道貫通誤差預估、橋梁定線與建物沉陷傾斜變形監測。" }
+    ]
+  },
+  {
+    "id": "anim-adj",
+    "subject": "ADJ",
+    "title": "測量平差法全貌：從誤差鐘形曲線到可靠控制網",
+    "duration": 90,
+    "poster": "測量平差法六章全貌靜態示意：常態誤差分布、誤差橢圓傳播、最小二乘殘差平方和最小、粗差偵測與自由網平差。",
+    "segments": [
+      { "title": "1. 誤差理論基礎", "start": 0, "end": 15, "chapter": "ADJ-01", "summary": "區分粗差、系統誤差與隨機誤差，以常態分布與變異數描述觀測品質。" },
+      { "title": "2. 誤差傳播定律", "start": 15, "end": 30, "chapter": "ADJ-02", "summary": "透過雅可比矩陣將觀測協變方傳播至推算坐標，繪製標準誤差橢圓。" },
+      { "title": "3. 最小二乘平差", "start": 30, "end": 45, "chapter": "ADJ-03", "summary": "建立間接觀測或條件方程式，使加權殘差平方和最小並解算最或然值。" },
+      { "title": "4. 統計檢定與偵錯", "start": 45, "end": 60, "chapter": "ADJ-04", "summary": "以卡方檢定整體模型、以 Baarda Data Snooping 與冗餘度抓出粗差。" },
+      { "title": "5. 自由網與混合平差", "start": 60, "end": 75, "chapter": "ADJ-05", "summary": "處理無固定點之秩虧問題，以最小約制或擬逆平差保留網形內部幾何。" },
+      { "title": "6. 實務應用與優化", "start": 75, "end": 90, "chapter": "ADJ-06", "summary": "GNSS 基線網平差、坐標轉換參數解算、網形優化與多期變形檢定。" }
+    ]
+  },
+  {
+    "id": "anim-geo",
+    "subject": "GEO",
+    "title": "大地測量學全貌：物理地球、旋轉橢球與 GNSS 軌道",
+    "duration": 75,
+    "poster": "大地測量學五章全貌靜態示意：大地水準面與參考橢球關係 H=h-N、TWD97 基準、大地線計算、重力異常與 GNSS 雙差定位。",
+    "segments": [
+      { "title": "1. 地球形狀與幾何", "start": 0, "end": 15, "chapter": "GEO-01", "summary": "區分地表、大地水準面與旋轉橢球，掌握子午圈與卯酉圈曲率半徑。" },
+      { "title": "2. 基準與坐標系統", "start": 15, "end": 30, "chapter": "GEO-02", "summary": "TWD97、ITRF 歷元框架、板塊速度場與 TWVD2001 高程系統轉換。" },
+      { "title": "3. 控制測量計算", "start": 30, "end": 45, "chapter": "GEO-03", "summary": "橢球面大地正反算、距離與方向化算，以及高斯橫麥卡托投影改正。" },
+      { "title": "4. 重力測量與大地起伏", "start": 45, "end": 60, "chapter": "GEO-04", "summary": "自由空氣與布蓋重力異常、Stokes 積分求大地起伏 N 與正高改正。" },
+      { "title": "5. 衛星定位測量", "start": 60, "end": 75, "chapter": "GEO-05", "summary": "GNSS 載波相位雙差消除時鐘誤差、解算週波未定值與 e-GNSS VBS-RTK。" }
+    ]
+  },
+  {
+    "id": "anim-pho",
+    "subject": "PHO",
+    "title": "航空測量學全貌：從中心投影到正射影像與遙測判釋",
+    "duration": 75,
+    "poster": "航空測量學五章全貌靜態示意：航攝重疊立體像對、共線條件光束法、核線匹配產製正射影像、多光譜波譜曲線與分類精度。",
+    "segments": [
+      { "title": "1. 類比攝影測量", "start": 0, "end": 15, "chapter": "PHO-01", "summary": "中心投影幾何、高差位移、航攝重疊度規劃與左右視差求高程。" },
+      { "title": "2. 解析攝影測量", "start": 15, "end": 30, "chapter": "PHO-02", "summary": "內／外方位參數、共線條件式、空中三角光束法平差與直接地理對位。" },
+      { "title": "3. 數位攝影測量與光達", "start": 30, "end": 45, "chapter": "PHO-03", "summary": "核線影像密集匹配、SfM/MVS、真正射影像糾正與空載光達點雲。" },
+      { "title": "4. 遙感探測物理", "start": 45, "end": 60, "chapter": "PHO-04", "summary": "電磁波大氣窗口、植被 NDVI 光譜反射特徵、SAR 主動雷達與影像融合。" },
+      { "title": "5. 影像判釋與分類", "start": 60, "end": 75, "chapter": "PHO-05", "summary": "輻射增強、監督式與物件導向分類，以及混淆矩陣與 Kappa 精度評估。" }
+    ]
+  },
+  {
+    "id": "anim-gis",
+    "subject": "GIS",
+    "title": "地理資訊系統全貌：從多源圖層到空間決策",
+    "duration": 75,
+    "poster": "地理資訊系統五章全貌靜態示意：向量與網格圖層疊合、拓撲結構、環域與最短路徑分析、空間索引資料庫與智慧城市應用。",
+    "segments": [
+      { "title": "1. GIS 概論與組成", "start": 0, "end": 15, "chapter": "GIS-01", "summary": "硬體、軟體、資料、人員與方法五大要素，串聯真實世界與數位圖層。" },
+      { "title": "2. 空間資料架構", "start": 15, "end": 30, "chapter": "GIS-02", "summary": "向量拓撲（點線面）、網格四分樹、TIN 三角網與 OGC 開放標準格式。" },
+      { "title": "3. 空間分析核心", "start": 30, "end": 45, "chapter": "GIS-03", "summary": "疊圖、環域、路網最短路徑、坡度水文、克利金內插與空間自相關。" },
+      { "title": "4. 實務與新興應用", "start": 45, "end": 60, "chapter": "GIS-04", "summary": "防救災模擬、3D GIS 與 BIM 整合、數位孿生城市與 GeoAI 判識。" },
+      { "title": "5. 空間資料庫與服務", "start": 60, "end": 75, "chapter": "GIS-05", "summary": "關聯式正規化、R-tree 空間索引、ISO 19115 詮釋資料與 WMS/WFS 服務。" }
+    ]
+  },
+  {
+    "id": "anim-car",
+    "subject": "CAR",
+    "title": "製圖學全貌：從地球投影到數值互動地圖",
+    "duration": 90,
+    "poster": "製圖學六章全貌靜態示意：地圖傳播模式、TM2 等角投影與 Tissot 變形橢圓、概約化與視覺變數、坡度判讀與向量圖磚。",
+    "segments": [
+      { "title": "1. 製圖本質與傳播", "start": 0, "end": 15, "chapter": "CAR-01", "summary": "地圖作為空間溝通媒介，理解比例尺、基本圖與主題圖之核心要素。" },
+      { "title": "2. 地圖投影與變形", "start": 15, "end": 30, "chapter": "CAR-02", "summary": "等角、等積、等距投影特性、Tissot 變形橢圓與臺灣 TM2 分帶尺度因子。" },
+      { "title": "3. 編製設計與概約化", "start": 30, "end": 45, "chapter": "CAR-03", "summary": "Bertin 視覺變數、RGB/CMYK/HSI 色彩模型與簡化、融合、錯位等概約化。" },
+      { "title": "4. 地圖判讀與利用", "start": 45, "end": 60, "chapter": "CAR-04", "summary": "等高線地形判釋、坡度坡向計算、斷面繪製與視域通視分析。" },
+      { "title": "5. 製印、圖號與管理", "start": 60, "end": 75, "chapter": "CAR-05", "summary": "四色分色網點製印、臺灣經建版圖幅編號規則與國土測繪法規管理。" },
+      { "title": "6. 數值與網路製圖", "start": 75, "end": 90, "chapter": "CAR-06", "summary": "Douglas-Peucker 簡化演算法、WMTS 與向量圖磚、多尺度 LOD 互動地圖。" }
+    ]
+  }
+]

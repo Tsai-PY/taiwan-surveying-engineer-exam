@@ -1,0 +1,68 @@
+[
+  {
+    "code": "PLN",
+    "name": "平面測量學",
+    "en": "Plane Surveying",
+    "status": "ready",
+    "tagline": "一支全站儀，從基準點測出地形與路線",
+    "summary": "涵蓋工程規劃、基本測量方法、地形土方、地籍與河海測量、路工線形與精密工程放樣。",
+    "overview_animation": "anim-pln",
+    "color": "#ffd166",
+    "chapters": ["PLN-01", "PLN-02", "PLN-03", "PLN-04", "PLN-05", "PLN-06"]
+  },
+  {
+    "code": "ADJ",
+    "name": "測量平差法",
+    "en": "Adjustment of Observations",
+    "status": "ready",
+    "tagline": "多餘觀測互相拉扯，最小二乘找出最或然值",
+    "summary": "從誤差理論、協變方傳播、最小二乘平差、統計偵錯到自由網秩虧與變形分析。",
+    "overview_animation": "anim-adj",
+    "color": "#7dd3fc",
+    "chapters": ["ADJ-01", "ADJ-02", "ADJ-03", "ADJ-04", "ADJ-05", "ADJ-06"]
+  },
+  {
+    "code": "GEO",
+    "name": "大地測量學",
+    "en": "Geodesy",
+    "status": "ready",
+    "tagline": "在彎曲的地球上，把重力、橢球與衛星對齊",
+    "summary": "地球形狀、TWD97 與 TWVD2001 基準、控制網計算、重力場與 GNSS 衛星定位測量。",
+    "overview_animation": "anim-geo",
+    "color": "#a78bfa",
+    "chapters": ["GEO-01", "GEO-02", "GEO-03", "GEO-04", "GEO-05"]
+  },
+  {
+    "code": "PHO",
+    "name": "航空測量學",
+    "en": "Photogrammetry",
+    "status": "ready",
+    "tagline": "兩張空中像片交會，從光束重建三維地表",
+    "summary": "類比與解析攝影測量、共線條件與光束平差、數位匹配正射、遙感探測與影像判釋。",
+    "overview_animation": "anim-pho",
+    "color": "#34d399",
+    "chapters": ["PHO-01", "PHO-02", "PHO-03", "PHO-04", "PHO-05"]
+  },
+  {
+    "code": "GIS",
+    "name": "地理資訊系統",
+    "en": "Geographic Information System",
+    "status": "ready",
+    "tagline": "把空間圖層疊起來，算出選址、路網與風險",
+    "summary": "GIS 概論、向量與網格空間資料架構、疊圖與地統計分析、空間資料庫與實務應用。",
+    "overview_animation": "anim-gis",
+    "color": "#f472b6",
+    "chapters": ["GIS-01", "GIS-02", "GIS-03", "GIS-04", "GIS-05"]
+  },
+  {
+    "code": "CAR",
+    "name": "製圖學",
+    "en": "Cartography",
+    "status": "ready",
+    "tagline": "把球面攤成平面，用符號與色彩精準說故事",
+    "summary": "製圖本質、地圖投影變形、概約化與視覺變數設計、地圖判讀、製印管理與數值製圖。",
+    "overview_animation": "anim-car",
+    "color": "#fb923c",
+    "chapters": ["CAR-01", "CAR-02", "CAR-03", "CAR-04", "CAR-05", "CAR-06"]
+  }
+]

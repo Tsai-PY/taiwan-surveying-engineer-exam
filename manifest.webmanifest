@@ -1,0 +1,32 @@
+{
+  "name": "測量技師考試模擬與自學系統",
+  "short_name": "測量技師自學",
+  "description": "給在職考生的免費測量技師六科自學與模擬考 PWA：原創觀念動畫、命題大綱教材、100–115 年 454 題歷屆試題詳解、2 小時模擬計時與讀書規劃。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0f1520",
+  "background_color": "#0f1520",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

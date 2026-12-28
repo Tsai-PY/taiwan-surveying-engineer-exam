@@ -1,0 +1,157 @@
+[
+  {
+    "id": "B01",
+    "title": "誤差與統計基礎",
+    "target_subjects": ["ADJ", "PLN", "PHO"],
+    "target_label": "讀《測量平差法》《平面測量學》前先補這裡",
+    "summary": "釐清隨機誤差、常態分布、變異數、協變方與四大統計檢定（N、χ²、t、F）的直覺意義。",
+    "content_md": "## 為什麼測量技師要懂統計？\n測量觀測值永遠伴隨隨機誤差，平差法本質上就是「在統計意義下找最合理答案」。\n\n### 三個核心量\n1. **期望值 $\\mu$ 與變異數 $\\sigma^2$**：描述觀測值的中心與離散程度。\n2. **協變方 $\\sigma_{xy}$**：描述兩觀測量是否同向變動；若獨立則 $\\sigma_{xy} = 0$。\n3. **自由度 $r = n - u$**：多餘觀測數，決定檢定力與標準差估計可靠度。\n\n### 四大檢定速查\n- 單一標準化殘差（$\\sigma_0$ 已知）→ **常態 $N(0,1)$**\n- 整體模型變方檢定 → **卡方 $\\chi^2(r)$**\n- 未知變異數之單一均值／參數檢定 → **$t$ 分布**\n- 兩組變異數比較或整體位移檢定 → **$F$ 分布**",
+    "quiz": [
+      {
+        "q": "對同一段距離獨立等精度量測 9 次，單次測距標準差為 6 mm，則平均值的標準差為多少？",
+        "options": ["6 mm", "2 mm", "0.67 mm", "18 mm"],
+        "answer": 1,
+        "explain": "平均值標準差為 $\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n} = 6 / \\sqrt{9} = 2\\text{ mm}$。",
+        "recommend_chapter": "ADJ-01"
+      },
+      {
+        "q": "二維平面點位標準誤差橢圓（半軸長 $1\\sigma$）涵蓋真實點位的機率約為多少？",
+        "options": ["68.3%", "95.0%", "39.4%", "50.0%"],
+        "answer": 2,
+        "explain": "二維常態誤差服從自由度 2 的卡方分布，$P(\\chi^2_2 \\le 1) = 1 - e^{-1/2} \\approx 39.4\\%$。",
+        "recommend_chapter": "ADJ-02"
+      },
+      {
+        "q": "水準網平差後執行整體模型檢定（Global Test），所使用的統計量 $V^T P V / \\sigma_0^2$ 服從何種分布？",
+        "options": ["常態分布", "卡方分布 χ²(r)", "均勻分布", "泊松分布"],
+        "answer": 1,
+        "explain": "當觀測服從常態分布且無粗差時，$V^T P V / \\sigma_0^2 \\sim \\chi^2(r)$，其中 $r = n - u$ 為多餘觀測數。",
+        "recommend_chapter": "ADJ-04"
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "title": "三角與坐標幾何",
+    "target_subjects": ["PLN", "GEO", "PHO"],
+    "target_label": "讀《平面測量學》《大地測量學》前先補這裡",
+    "summary": "掌握測量方位角（正北順時針）、弧度換算 $\\rho'' = 206265''$、坐標正反算與曲線圓弧幾何。",
+    "content_md": "## 測量坐標與數學坐標的最大不同\n在臺灣測量慣例中：**縱軸為 N（向北）、橫軸為 E（向東）**，方位角 $\\alpha$ 由 **正北順時針**量測（$0^\\circ \\sim 360^\\circ$）。\n\n### 必背四公式\n- **坐標正算**：$\\Delta N = D \\cos \\alpha,\\quad \\Delta E = D \\sin \\alpha$\n- **坐標反算**：$D = \\sqrt{\\Delta N^2 + \\Delta E^2},\\quad \\alpha = \\text{atan2}(\\Delta E, \\Delta N)$（注意象限！）\n- **小角度弧度換算**：$1\\text{ rad} \\approx 206264.8''$，故 $1''$ 在 $1\\text{ km}$ 處約對應 $4.85\\text{ mm}$。\n- **反方位角**：$\\alpha_{BA} = \\alpha_{AB} \\pm 180^\\circ$。",
+    "quiz": [
+      {
+        "q": "已知 $\\Delta N = -100\\text{ m}$、$\\Delta E = +100\\text{ m}$，則該邊之測量方位角 $\\alpha$ 為何？",
+        "options": ["45°", "135°", "225°", "315°"],
+        "answer": 1,
+        "explain": "向南（$\\Delta N < 0$）且向東（$\\Delta E > 0$）落於東南象限（第二象限），方位角為 $180^\\circ - 45^\\circ = 135^\\circ$。",
+        "recommend_chapter": "PLN-02"
+      },
+      {
+        "q": "全站儀測角誤差為 $10''$，在距離 $200\\text{ m}$ 處造成的橫向點位誤差約為多少？",
+        "options": ["0.97 mm", "9.7 mm", "97 mm", "2.0 mm"],
+        "answer": 1,
+        "explain": "$\\Delta q = D \\cdot (\\theta'' / 206265) = 200 \\times (10 / 206265) \\approx 0.0097\\text{ m} = 9.7\\text{ mm}$。",
+        "recommend_chapter": "PLN-01"
+      },
+      {
+        "q": "單曲線半徑 $R = 300\\text{ m}$、交角 $I = 60^\\circ$，則曲線長 $L$ 約為多少？",
+        "options": ["157.08 m", "314.16 m", "173.21 m", "300.00 m"],
+        "answer": 1,
+        "explain": "$L = R \\cdot I_{\\text{rad}} = 300 \\times (\\pi / 3) = 100\\pi \\approx 314.16\\text{ m}$。",
+        "recommend_chapter": "PLN-05"
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "title": "矩陣與最小二乘入門",
+    "target_subjects": ["ADJ", "PHO", "GEO"],
+    "target_label": "讀《測量平差法》《航空測量學》前先補這裡",
+    "summary": "複習矩陣轉置、反矩陣、雅可比偏微分線性化，以及由微積分推導法方程式 $A^T P A \\hat{x} = A^T P l$。",
+    "content_md": "## 為什麼平差與光束法都寫成矩陣？\n一個控制網動輒數十個未知點、上百個觀測，矩陣把全部線性方程式壓縮成一行：$V = A \\hat{x} - l$。\n\n### 核心直覺\n- **最小二乘目標**：令 $\\Phi(\\hat{x}) = V^T P V = (A\\hat{x}-l)^T P (A\\hat{x}-l)$ 對 $\\hat{x}$ 偏微分為 $0$。\n- **導出法方程式**：$2 A^T P (A\\hat{x} - l) = 0 \\implies (A^T P A)\\hat{x} = A^T P l$。\n- **矩陣可逆條件**：若 $A$ 行滿秩（無基準缺陷），$N = A^T P A$ 為對稱正定矩陣必可逆；若秩虧則須加約制條件或求擬逆 $N^+$。",
+    "quiz": [
+      {
+        "q": "在間接觀測平差 $V = A\\hat{x} - l$ 中，若觀測數 $n=8$、未知數 $u=3$，則法矩陣 $N = A^T P A$ 的維度為何？",
+        "options": ["8 × 8", "8 × 3", "3 × 3", "5 × 5"],
+        "answer": 2,
+        "explain": "$A$ 為 $8\\times 3$、$P$ 為 $8\\times 8$，故 $A^T P A$ 為 $3\\times 3$ 對稱矩陣。",
+        "recommend_chapter": "ADJ-03"
+      },
+      {
+        "q": "一維水準網共有 4 個點（皆未知高程）與 6 條高差觀測，若完全不固定任何已知水準點，法矩陣 $A^T P A$ 的秩（Rank）為多少？",
+        "options": ["4", "3", "6", "2"],
+        "answer": 1,
+        "explain": "水準網秩虧數 $d = 1$（缺高程起算基準），故 4 個未知數僅有 $4 - 1 = 3$ 個獨立秩。",
+        "recommend_chapter": "ADJ-05"
+      },
+      {
+        "q": "若矩陣 $J$ 為非線性函數 $Y = F(X)$ 的雅可比（Jacobian）矩陣，則協變方傳播公式為？",
+        "options": ["J Σ_X", "J Σ_X J^T", "J^T Σ_X J", "(J^T Σ_X J)^-1"],
+        "answer": 1,
+        "explain": "一階線性化 $\\Delta Y \\approx J \\Delta X$，故 $\\Sigma_{YY} = E[\\Delta Y \\Delta Y^T] = J \\Sigma_{XX} J^T$。",
+        "recommend_chapter": "ADJ-02"
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "title": "地圖投影與坐標基準直覺",
+    "target_subjects": ["CAR", "GEO", "GIS"],
+    "target_label": "讀《製圖學》《大地測量學》《GIS》前先補這裡",
+    "summary": "用橘子皮攤平的直覺理解曲率變形、橢球面 vs 大地水準面，以及臺灣 TM2 參數記憶法。",
+    "content_md": "## 一分鐘建立投影與基準直覺\n想像把橘子皮壓平在桌上——一定會撕裂（拉伸）或皺摺（壓縮）。地圖投影就是用數學規則控制「哪裡拉伸、哪裡保持不變」。\n\n### 臺灣考場必背常數\n- **參考橢球**：TWD97 採用 **GRS80**（長半軸 $a = 6,378,137\\text{ m}$，扁率倒數 $1/f \\approx 298.257222101$）。\n- **TM2 二度分帶**：本島中央經線 **$121^\\circ\\text{E}$**、$k_0 = 0.9999$、假東移 $250,000\\text{ m}$。\n- **高程基準**：**TWVD2001**（基隆平均海水面正高），換算關係 $H = h - N$。",
+    "quiz": [
+      {
+        "q": "臺灣本島 TWD97 二度分帶橫麥卡托投影（TM2）的中央經線與尺度因子 $k_0$ 分別為何？",
+        "options": ["120°E，k₀ = 1.0000", "121°E，k₀ = 0.9999", "121°E，k₀ = 0.9996", "119°E，k₀ = 0.9999"],
+        "answer": 1,
+        "explain": "臺灣本島 TM2 中央經線為 $121^\\circ\\text{E}$，$k_0 = 0.9999$（澎金馬為 $119^\\circ\\text{E}$）。",
+        "recommend_chapter": "GEO-03"
+      },
+      {
+        "q": "GNSS 測得某點橢球高 $h = 52.30\\text{ m}$，該處大地起伏 $N = +18.50\\text{ m}$，則其正高 $H$ 為多少？",
+        "options": ["70.80 m", "33.80 m", "52.30 m", "18.50 m"],
+        "answer": 1,
+        "explain": "依 $H = h - N = 52.30 - 18.50 = 33.80\\text{ m}$。",
+        "recommend_chapter": "GEO-02"
+      },
+      {
+        "q": "要繪製全國各縣市農地面積比較主題圖，應優先選用哪一類性質的地圖投影？",
+        "options": ["等角投影", "等積投影", "等距投影", "球心投影"],
+        "answer": 1,
+        "explain": "面積統計與分布比較圖必須維持面積比例正確，應選用等積投影（Equal-Area）。",
+        "recommend_chapter": "CAR-02"
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "title": "遙測影像與空間圖層基礎",
+    "target_subjects": ["PHO", "GIS"],
+    "target_label": "讀《航空測量學》《地理資訊系統》前先補這裡",
+    "summary": "建立數位影像像元（Pixel）、電磁波譜（RGB/NIR/微波）與向量／網格空間資料的共同語言。",
+    "content_md": "## 影像就是矩陣，波段就是光譜切片\n一張遙測影像本質上是多層二維數值矩陣（像元 DN 值），每一層對應一個電磁波段（如藍、綠、紅、近紅外）。\n\n### 核心對照\n- **空間解析度（GSD）**：單一像元對應地面多大邊長（如 10 cm、10 m）。\n- **輻射解析度**：每個像元的灰階位元數（8-bit 為 0–255；12-bit 為 0–4095）。\n- **向量 vs 網格**：向量用點線面坐標精確描邊；網格用規則像元表達連續地表與影像。",
+    "quiz": [
+      {
+        "q": "航測數位相機焦距 $f = 50\\text{ mm}$、像元大小 $p = 5\\,\\mu\\text{m}$，於相對航高 $H = 500\\text{ m}$ 拍攝，其地面取樣距離（GSD）為何？",
+        "options": ["5 cm", "10 cm", "25 cm", "50 cm"],
+        "answer": 0,
+        "explain": "$\\text{GSD} = (p \\cdot H) / f = (5\\times 10^{-6} \\times 500) / 0.05 = 0.05\\text{ m} = 5\\text{ cm}$。",
+        "recommend_chapter": "PHO-03"
+      },
+      {
+        "q": "健康綠色植物在下列哪一個波段具有最強烈的反射率？",
+        "options": ["藍光（Blue）", "紅光（Red）", "近紅外光（NIR）", "熱紅外光（TIR）"],
+        "answer": 2,
+        "explain": "健康植物葉綠素吸收紅藍光，葉肉細胞結構強烈反射近紅外光（NIR），因此 NDVI 呈高正值。",
+        "recommend_chapter": "PHO-04"
+      },
+      {
+        "q": "欲進行「河道 50 公尺警戒區內有哪些地籍宗地」查詢，最適合搭配哪兩種 GIS 空間分析運算？",
+        "options": ["主成分分析＋直方圖等化", "環域分析（Buffer）＋疊圖交集（Intersect）", "克利金內插＋填窪", "四分樹壓縮＋視域分析"],
+        "answer": 1,
+        "explain": "先對河道建立 50 m 環域（Buffer），再與地籍宗地圖層進行交集（Intersect）即可選出警戒區內宗地。",
+        "recommend_chapter": "GIS-03"
+      }
+    ]
+  }
+]
