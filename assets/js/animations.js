@@ -1623,21 +1623,13 @@
 
   function defaultState(code) {
     if (code === 'PLN') return { iAngle: 24, legLen: 200, designH: 29.5, parcel: 'A', radius: 300, day: 75 };
-    if (code === 'ADJ') return { sx: 18, sy: 12, rho: 0.60 };
-    if (code === 'GEO') return { nVal: 20, hVal: 120 };
-    if (code === 'PHO') return { H: 1000 };
-    if (code === 'GIS') return { layers: { road: true, water: true, bldg: true, dem: true } };
-    if (code === 'CAR') return { lon: 121.0 };
+    if (global.SurveyorSubjectScenes) return global.SurveyorSubjectScenes.defaultState(code);
     return {};
   }
 
   function renderBySubject(code, stepIdx, localT, state) {
     if (code === 'PLN') return renderPLN(stepIdx, localT, state);
-    if (code === 'ADJ') return renderADJ(stepIdx, localT, state);
-    if (code === 'GEO') return renderGEO(stepIdx, localT, state);
-    if (code === 'PHO') return renderPHO(stepIdx, localT, state);
-    if (code === 'GIS') return renderGIS(stepIdx, localT, state);
-    if (code === 'CAR') return renderCAR(stepIdx, localT, state);
+    if (global.SurveyorSubjectScenes) return global.SurveyorSubjectScenes.render(code, stepIdx, localT, state);
     return { svg: '', formulaLatex: '', readout: '' };
   }
 
@@ -1653,7 +1645,7 @@
 
     const code = animData.subject;
     const state = defaultState(code);
-    // Spec 3: Do NOT auto-play on page load! Start paused at Segment 1 (or interactive step)
+    // Spec 3: Do NOT auto-play on page load! Start paused at Segment 1
     let elapsed = 0;
     let playing = false;
     let rafId = 0;
@@ -1668,29 +1660,29 @@
 
     function mountControlsForStep(stepIdx) {
       if (!interactEl) return;
-      interactEl.innerHTML = buildControlsHtml(code, state, stepIdx);
+      interactEl.innerHTML = code === 'PLN'
+        ? buildControlsHtml(code, state, stepIdx)
+        : (global.SurveyorSubjectScenes ? global.SurveyorSubjectScenes.controlsHtml(code, state, stepIdx) : '');
+
       interactEl.querySelectorAll('input[data-param]').forEach((inp) => {
         inp.addEventListener('input', () => {
           const p = inp.dataset.param;
           state[p] = Number(inp.value);
           const out = interactEl.querySelector(`output[data-out="${p}"]`);
           if (out) {
-            if (p === 'legLen' || p === 'hVal' || p === 'H' || p === 'radius') out.textContent = `${state[p]} m`;
-            else if (p === 'designH') out.textContent = `${state[p].toFixed(1)} m`;
-            else if (p === 'iAngle') out.textContent = `${state[p]}″`;
-            else if (p === 'day') out.textContent = `第 ${state[p]} 天`;
-            else if (p === 'nVal') out.textContent = `${state[p] >= 0 ? '+' : ''}${state[p]} m`;
-            else if (p === 'sx' || p === 'sy') out.textContent = `${state[p]} mm`;
-            else if (p === 'rho') out.textContent = state[p].toFixed(2);
-            else if (p === 'lon') out.textContent = `${state[p].toFixed(1)}°E`;
-          }
-          if (activeIdx === 0 && (code === 'ADJ' || code === 'GEO' || code === 'PHO' || code === 'CAR')) {
-            const targetIdx = code === 'CAR' ? 3 : (code === 'PHO' ? 2 : 1);
-            elapsed = animData.segments[targetIdx].start + 2;
+            if (code === 'PLN') {
+              if (p === 'legLen' || p === 'radius') out.textContent = `${state[p]} m`;
+              else if (p === 'designH') out.textContent = `${state[p].toFixed(1)} m`;
+              else if (p === 'iAngle') out.textContent = `${state[p]}″`;
+              else if (p === 'day') out.textContent = `第 ${state[p]} 天`;
+            } else if (global.SurveyorSubjectScenes) {
+              out.textContent = global.SurveyorSubjectScenes.formatOut(p, state[p]);
+            }
           }
           updateStage(true);
         });
       });
+
       interactEl.querySelectorAll('button[data-layer]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.layer;
@@ -1699,13 +1691,21 @@
           btn.setAttribute('aria-pressed', String(state.layers[k]));
           const label = btn.textContent.trim().replace(/^[✓○]\s*/, '');
           btn.textContent = `${state.layers[k] ? '✓ ' : '○ '}${label}`;
-          if (activeIdx < 3) elapsed = animData.segments[3].start + 2;
           updateStage(true);
         });
       });
+
       interactEl.querySelectorAll('button[data-parcel]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.parcel = btn.dataset.parcel;
+          mountControlsForStep(activeIdx);
+          updateStage(true);
+        });
+      });
+
+      interactEl.querySelectorAll('button[data-choice-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state[btn.dataset.choiceKey] = btn.dataset.choiceVal;
           mountControlsForStep(activeIdx);
           updateStage(true);
         });
@@ -1715,10 +1715,9 @@
     function updateStage(forceFormula) {
       const idx = getSegIdx(elapsed);
       if (idx !== activeIdx) {
-        const firstMount = activeIdx === -1;
         activeIdx = idx;
         segBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
-        if (firstMount || code === 'PLN') mountControlsForStep(idx);
+        mountControlsForStep(idx);
         if (onSegmentChange) onSegmentChange(animData.segments[idx], idx);
       }
       slider.value = String(elapsed.toFixed(1));

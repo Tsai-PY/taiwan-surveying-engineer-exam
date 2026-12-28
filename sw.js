@@ -1,4 +1,4 @@
-const CACHE_NAME = 'surveyor-exam-pwa-v4';
+const CACHE_NAME = 'surveyor-exam-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   './assets/css/style.css',
   './assets/js/storage.js',
   './assets/js/markdown.js',
+  './assets/js/animations-extra.js',
   './assets/js/animations.js',
   './assets/js/app.js',
   './assets/vendor/katex/katex.min.css',
